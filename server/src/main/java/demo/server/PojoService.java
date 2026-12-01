@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import demo.api.Pojo;
+import demo.api.PojoCreateRequest;
 import demo.api.PojoResource;
+import demo.api.PojoUpdateResponse;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.QueryParam;
@@ -30,13 +32,15 @@ public class PojoService implements PojoResource {
     }
 
     @Override
-    public void create(Pojo pojo) {
-        pojos.add(pojo);
+    public void create(PojoCreateRequest pojo) {
+        pojos.add(Pojo.builder().id(pojo.getId()).name(pojo.getName()).build());
     }
 
     @Override
-    public Pojo update(Pojo pojo) {
-        return pojo;
+    public PojoUpdateResponse update(Pojo newOne) {
+        pojos.removeIf(pojo -> pojo.getId().equals(newOne.getId()));
+        pojos.add(newOne);
+        return PojoUpdateResponse.builder().id(newOne.getId()).build();
     }
 
     @Override

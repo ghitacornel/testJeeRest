@@ -21,17 +21,14 @@ public interface PojoResource {
     Pojo findById(@PathParam("id") Integer id);
 
     @POST
-    @Path("/new")
     @Consumes({MediaType.APPLICATION_JSON})
-    void create(Pojo pojo);
+    void create(PojoCreateRequest pojo);
 
-    @PUT
-    @Path("/update")
+    @PATCH
     @Consumes({MediaType.APPLICATION_JSON})
     @Produces({MediaType.APPLICATION_JSON})
-    Pojo update(Pojo pojo);
+    PojoUpdateResponse update(Pojo pojo);
 
     @DELETE
-    @Path("remove")
     void delete(@QueryParam("id") Integer id);
 }
