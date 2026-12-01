@@ -9,6 +9,6 @@ public class Main {
 
         PojoResource resource = ServiceLocator.getPojoResource();
 
-        System.out.println(resource.getAll());
+        System.out.println(resource.findAll());
     }
 }

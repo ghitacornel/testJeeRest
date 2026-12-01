@@ -5,17 +5,20 @@ import jakarta.ws.rs.core.MediaType;
 
 import java.util.List;
 
+// https://www.baeldung.com/resteasy-client-tutorial
+// http://localhost:8080/server-1.0-SNAPSHOT/api/pojo
+// http://localhost:8080/server-1.0-SNAPSHOT/api/pojo/1
 @Path("pojo")
 public interface PojoResource {
 
     @GET
     @Produces({MediaType.APPLICATION_JSON})
-    List<Pojo> getAll();
+    List<Pojo> findAll();
 
     @GET
     @Path("/{id}")
     @Produces({MediaType.APPLICATION_JSON})
-    Pojo find(@PathParam("id") Integer id);
+    Pojo findById(@PathParam("id") Integer id);
 
     @POST
     @Path("/new")

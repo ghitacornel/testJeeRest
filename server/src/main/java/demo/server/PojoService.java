@@ -20,12 +20,12 @@ public class PojoService implements PojoResource {
     }
 
     @Override
-    public List<Pojo> getAll() {
+    public List<Pojo> findAll() {
         return pojos;
     }
 
     @Override
-    public Pojo find(@PathParam("id") Integer id) {
+    public Pojo findById(@PathParam("id") Integer id) {
         return pojos.stream().filter(pojo -> pojo.getId().equals(id)).findFirst().orElse(null);
     }
 
