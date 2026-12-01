@@ -8,8 +8,6 @@ import demo.api.PojoCreateRequest;
 import demo.api.PojoResource;
 import demo.api.PojoUpdateResponse;
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.ws.rs.PathParam;
-import jakarta.ws.rs.QueryParam;
 
 @ApplicationScoped
 public class PojoService implements PojoResource {
@@ -27,7 +25,7 @@ public class PojoService implements PojoResource {
     }
 
     @Override
-    public Pojo findById(@PathParam("id") Integer id) {
+    public Pojo findById(Integer id) {
         return pojos.stream().filter(pojo -> pojo.getId().equals(id)).findFirst().orElse(null);
     }
 
@@ -44,7 +42,7 @@ public class PojoService implements PojoResource {
     }
 
     @Override
-    public void delete(@QueryParam("id") Integer id) {
+    public void delete(Integer id) {
         pojos.removeIf(pojo -> pojo.getId().equals(id));
     }
 
